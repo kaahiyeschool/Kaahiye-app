@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -52,3 +55,14 @@ jobs:
         with:
           name: Kaahiye-APK
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ github.event.head_commit.message }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk Kaahiye.apk
+          gh release create "build-${{ github.run_number }}" Kaahiye.apk \
+            --title "Kaahiye build ${{ github.run_number }}" \
+            --notes "${NOTES:-Kaahiye APK}" \
+            --latest
