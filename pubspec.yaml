@@ -1,7 +1,7 @@
 name: kaahiye
 description: Kaahiye Primary & Secondary School (KPSS) - nidaamka maamulka iyo la socodka dugsiga.
 publish_to: "none"
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -9,6 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  supabase_flutter: ^2.8.0
 
 dev_dependencies:
   flutter_lints: ^4.0.0
@@ -20,18 +21,18 @@ flutter:
   assets:
     - assets/icon/
 
-# Icon-ka app-ka: logo-ga dugsiga, background madow
+# Icon-ka app-ka: logo-ga dugsiga
 flutter_launcher_icons:
   android: true
   ios: false
   image_path: "assets/icon/icon.png"
-  adaptive_icon_background: "#000000"
+  adaptive_icon_background: "#FFFFFF"
   adaptive_icon_foreground: "assets/icon/foreground.png"
 
 # Marka app-ku furmayo: background madow + logo
 flutter_native_splash:
   color: "#000000"
-  image: assets/icon/foreground.png
+  image: assets/icon/splash.png
   android_12:
     color: "#000000"
     image: assets/icon/foreground.png

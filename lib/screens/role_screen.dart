@@ -1,86 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../core/roles.dart';
 import '../core/theme.dart';
 import '../widgets/backdrop.dart';
-
-enum UserRole { student, teacher, accountant, admin, parent, public }
-
-class RoleInfo {
-  const RoleInfo({
-    required this.role,
-    required this.so,
-    required this.en,
-    required this.icon,
-    required this.bg,
-    required this.border,
-    required this.fg,
-  });
-
-  final UserRole role;
-  final String so;
-  final String en;
-  final IconData icon;
-  final Color bg;
-  final Color border;
-  final Color fg;
-}
-
-const List<RoleInfo> kRoles = [
-  RoleInfo(
-    role: UserRole.student,
-    so: 'Arday',
-    en: 'Student',
-    icon: Icons.school,
-    bg: Color(0xFFE6F6E8),
-    border: Color(0xFFC3E6C8),
-    fg: Color(0xFF0E8A2B),
-  ),
-  RoleInfo(
-    role: UserRole.teacher,
-    so: 'Macallin',
-    en: 'Teacher',
-    icon: Icons.cast_for_education,
-    bg: Color(0xFFE5F0FD),
-    border: Color(0xFFC4DBF6),
-    fg: Color(0xFF1565C0),
-  ),
-  RoleInfo(
-    role: UserRole.accountant,
-    so: 'Xisaabiye',
-    en: 'Accountant',
-    icon: Icons.calculate,
-    bg: Color(0xFFFFF4DC),
-    border: Color(0xFFF3DFB0),
-    fg: Color(0xFF9A5B0F),
-  ),
-  RoleInfo(
-    role: UserRole.admin,
-    so: 'Maamule',
-    en: 'Administrator',
-    icon: Icons.shield,
-    bg: Color(0xFFEFE8FB),
-    border: Color(0xFFD9CCF3),
-    fg: Color(0xFF5B3CA8),
-  ),
-  RoleInfo(
-    role: UserRole.parent,
-    so: 'Waalid',
-    en: 'Parent',
-    icon: Icons.family_restroom,
-    bg: Color(0xFFFCE7E7),
-    border: Color(0xFFF3C7C7),
-    fg: Color(0xFFD64545),
-  ),
-  RoleInfo(
-    role: UserRole.public,
-    so: 'Dadweyne',
-    en: 'Public',
-    icon: Icons.public,
-    bg: Color(0xFFE3F1FD),
-    border: Color(0xFFC3DEF6),
-    fg: Color(0xFF0A5BB5),
-  ),
-];
+import 'login_screen.dart';
+import 'public_home_screen.dart';
 
 class RoleScreen extends StatefulWidget {
   const RoleScreen({super.key});
@@ -94,9 +18,10 @@ class _RoleScreenState extends State<RoleScreen> {
 
   void _continue() {
     final info = kRoles.firstWhere((r) => r.role == _selected);
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => RolePlaceholderScreen(info: info)),
-    );
+    final Widget next = info.role == UserRole.public
+        ? const PublicHomeScreen()
+        : LoginScreen(info: info);
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => next));
   }
 
   Widget _card(RoleInfo info) {
@@ -233,46 +158,6 @@ class _RoleScreenState extends State<RoleScreen> {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Meel-ku-meel ah: Phase 2 waxaa laga dhisi doonaa Login + Dashboard.
-class RolePlaceholderScreen extends StatelessWidget {
-  const RolePlaceholderScreen({super.key, required this.info});
-
-  final RoleInfo info;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(info.so)),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(info.icon, size: 72, color: info.fg),
-              const SizedBox(height: 16),
-              Text(
-                'Gelitaanka ${info.so} (${info.en})',
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                'Login iyo Dashboard waxay imanayaan Phase 2.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.muted),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

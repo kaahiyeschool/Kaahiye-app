@@ -1,10 +1,11 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
+import '../core/routing.dart';
+import '../core/supabase_service.dart';
 import 'welcome_screen.dart';
 
 /// Shaashadda furitaanka: background madow + logo-ga dugsiga.
+/// Haddii session jiro, si toos ah ayuu u gelayaa home-ka doorka.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -18,20 +19,30 @@ class _SplashScreenState extends State<SplashScreen>
     vsync: this,
     duration: const Duration(milliseconds: 700),
   )..forward();
-  Timer? _timer;
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer(const Duration(milliseconds: 2200), _next);
+    _bootstrap();
   }
 
-  void _next() {
+  Future<void> _bootstrap() async {
+    final minWait = Future<void>.delayed(const Duration(milliseconds: 2000));
+    Widget next = const WelcomeScreen();
+    try {
+      if (db.auth.currentSession != null) {
+        final p = await AuthService.currentProfile();
+        if (p != null && p.isActive) next = homeFor(p);
+      }
+    } catch (_) {
+      // internet la'aan: tag Welcome
+    }
+    await minWait;
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
       PageRouteBuilder<void>(
         transitionDuration: const Duration(milliseconds: 500),
-        pageBuilder: (_, __, ___) => const WelcomeScreen(),
+        pageBuilder: (_, __, ___) => next,
         transitionsBuilder: (_, animation, __, child) =>
             FadeTransition(opacity: animation, child: child),
       ),
@@ -40,7 +51,6 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void dispose() {
-    _timer?.cancel();
     _loader.dispose();
     super.dispose();
   }
@@ -52,7 +62,11 @@ class _SplashScreenState extends State<SplashScreen>
       body: Stack(
         children: [
           Center(
-            child: Image.asset('assets/icon/icon.png', width: 200),
+            child: Image.asset(
+              'assets/icon/logo.png',
+              width: 170,
+              filterQuality: FilterQuality.high,
+            ),
           ),
           Positioned(
             left: 0,
