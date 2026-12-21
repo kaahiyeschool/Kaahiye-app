@@ -1,0 +1,54 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # android/ folder-ka waxaa lagu sameeyaa halkan (repo-ga lagama keydiyo)
+      - name: Generate Android platform
+        run: |
+          mkdir -p /tmp/bak
+          cp -r lib pubspec.yaml /tmp/bak/
+          flutter create . --platforms=android --org com.kpss --project-name kaahiye
+          rm -rf lib test
+          cp -r /tmp/bak/lib lib
+          cp /tmp/bak/pubspec.yaml pubspec.yaml
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: App name + internet permission
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's/android:label="[^"]*"/android:label="Kaahiye"/' $M
+          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <application#' $M
+
+      - name: Icon + splash
+        run: |
+          dart run flutter_launcher_icons
+          dart run flutter_native_splash:create
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kaahiye-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
