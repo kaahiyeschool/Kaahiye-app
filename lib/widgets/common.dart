@@ -129,3 +129,66 @@ class StatusChip extends StatelessWidget {
     );
   }
 }
+
+InputDecoration inputDeco(String label, {IconData? icon}) {
+  return InputDecoration(
+    labelText: label,
+    prefixIcon: icon == null ? null : Icon(icon),
+    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+  );
+}
+
+class ErrorBox extends StatelessWidget {
+  const ErrorBox(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFCE7E7),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.error_outline, color: Color(0xFFD64545)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(text, style: const TextStyle(color: Color(0xFF9B2C2C))),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Qaab guud oo bottom-sheet ah (ka baxsan kiiboodhka)
+class SheetBody extends StatelessWidget {
+  const SheetBody({super.key, required this.title, required this.children});
+
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              title,
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 16),
+            ...children,
+          ],
+        ),
+      ),
+    );
+  }
+}

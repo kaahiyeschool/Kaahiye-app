@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../core/models.dart';
 import '../core/theme.dart';
@@ -45,7 +46,9 @@ class StudentHomeTab extends StatelessWidget {
           Color(0xFFD98200), Top10Screen()),
     ];
 
-    return Container(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Container(
       color: AppColors.darkGreen,
       child: SafeArea(
         bottom: false,
@@ -127,7 +130,7 @@ class StudentHomeTab extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ));
   }
 
   Widget _studentCard() {

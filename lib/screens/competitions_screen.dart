@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/supabase_service.dart';
 import '../core/theme.dart';
 import '../widgets/common.dart';
+import 'forms.dart';
 
 class CompetitionsBody extends StatelessWidget {
   const CompetitionsBody({super.key});
@@ -125,14 +126,40 @@ class CompetitionsBody extends StatelessWidget {
   }
 }
 
-class CompetitionsScreen extends StatelessWidget {
-  const CompetitionsScreen({super.key});
+class CompetitionsScreen extends StatefulWidget {
+  const CompetitionsScreen({super.key, this.canPost = false});
+
+  final bool canPost;
+
+  @override
+  State<CompetitionsScreen> createState() => _CompetitionsScreenState();
+}
+
+class _CompetitionsScreenState extends State<CompetitionsScreen> {
+  int _rev = 0;
+
+  Future<void> _post() async {
+    final ok = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => const CompetitionFormSheet(),
+    );
+    if (ok == true && mounted) setState(() => _rev++);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: kAppBar('Tartamo'),
-      body: const CompetitionsBody(),
+      floatingActionButton: widget.canPost
+          ? FloatingActionButton.extended(
+              onPressed: _post,
+              icon: const Icon(Icons.add),
+              label: const Text('Tartan cusub'),
+            )
+          : null,
+      body: CompetitionsBody(key: ValueKey(_rev)),
     );
   }
 }

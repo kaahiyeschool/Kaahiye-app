@@ -12,4 +12,9 @@ Splash, Welcome, Dooro Nooca Akoonka, GitHub Actions APK.
 
 ID-ga (aan @ lahayn) waxaa loo beddelaa `ID@kpss.app` (tusaale: `KPS001` -> `kps001@kpss.app`).
 
+## Phase 3
+- Dashboard Maamule: Ardayda, Macallimiin (samee akoon, beddel password, beddel fasal, dami), Fasallada, Xaadirin, Natiijo, Ogeysiisyo, Tartamo
+- Dashboard Macallin: Ardayda (akhris), Xaadirin, Natiijo, Ogeysiisyo
+- Akoonnada waxaa sameeya Edge Function `manage-users` (Maamule kaliya)
+
 APK: GitHub -> Actions -> Build APK -> Artifacts -> Kaahiye-APK

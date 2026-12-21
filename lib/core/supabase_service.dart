@@ -49,3 +49,23 @@ class AuthService {
 
   static Future<void> signOut() => db.auth.signOut();
 }
+
+/// Maamulaha: samee akoon / beddel password (Edge Function 'manage-users')
+class UserAdmin {
+  static Future<void> call(Map<String, dynamic> body) async {
+    try {
+      final res = await db.functions.invoke('manage-users', body: body);
+      final data = res.data;
+      if (data is Map && data['error'] != null) {
+        throw AppException('${data['error']}');
+      }
+    } on FunctionException catch (e) {
+      final d = e.details;
+      throw AppException(
+        d is Map && d['error'] != null
+            ? '${d['error']}'
+            : 'Khalad server-ka ah (${e.status}).',
+      );
+    }
+  }
+}

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/supabase_service.dart';
 import '../core/theme.dart';
 import '../widgets/common.dart';
+import 'forms.dart';
 
 const _audience = {
   'public': 'Dadweyne',
@@ -101,14 +102,40 @@ class AnnouncementsBody extends StatelessWidget {
   }
 }
 
-class AnnouncementsScreen extends StatelessWidget {
-  const AnnouncementsScreen({super.key});
+class AnnouncementsScreen extends StatefulWidget {
+  const AnnouncementsScreen({super.key, this.canPost = false});
+
+  final bool canPost;
+
+  @override
+  State<AnnouncementsScreen> createState() => _AnnouncementsScreenState();
+}
+
+class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
+  int _rev = 0;
+
+  Future<void> _post() async {
+    final ok = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => const AnnouncementFormSheet(),
+    );
+    if (ok == true && mounted) setState(() => _rev++);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: kAppBar('Ogeysiisyo'),
-      body: const AnnouncementsBody(),
+      floatingActionButton: widget.canPost
+          ? FloatingActionButton.extended(
+              onPressed: _post,
+              icon: const Icon(Icons.add),
+              label: const Text('Ogeysiis cusub'),
+            )
+          : null,
+      body: AnnouncementsBody(key: ValueKey(_rev)),
     );
   }
 }

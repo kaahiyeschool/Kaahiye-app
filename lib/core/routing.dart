@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../screens/public_home_screen.dart';
+import '../screens/staff_home_screen.dart';
 import '../screens/staff_placeholder_screen.dart';
 import '../screens/student_shell.dart';
 import '../screens/welcome_screen.dart';
@@ -14,6 +15,9 @@ Widget homeFor(UserProfile p) {
       return StudentShell(profile: p);
     case UserRole.public:
       return const PublicHomeScreen();
+    case UserRole.admin:
+    case UserRole.teacher:
+      return StaffHomeScreen(profile: p);
     default:
       return StaffPlaceholderScreen(profile: p);
   }

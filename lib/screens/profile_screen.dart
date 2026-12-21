@@ -72,7 +72,7 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 20),
           _row(Icons.badge_outlined, 'Doorka', '${info.so} (${info.en})'),
           _row(Icons.class_outlined, 'Fasalka', profile.className),
-          _row(Icons.tag, 'ID-ga ardayga', profile.studentCode),
+          _row(Icons.tag, 'ID-ga', profile.studentCode),
           const SizedBox(height: 16),
           OutlinedButton.icon(
             style: OutlinedButton.styleFrom(

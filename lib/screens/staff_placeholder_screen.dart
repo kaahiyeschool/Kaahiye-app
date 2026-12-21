@@ -6,7 +6,7 @@ import '../core/routing.dart';
 import '../core/theme.dart';
 import '../widgets/common.dart';
 
-/// Macallin / Xisaabiye / Maamule / Waalid: dashboard-kooda Phase 3.
+/// Xisaabiye / Waalid: dashboard-kooda Phase 4.
 class StaffPlaceholderScreen extends StatelessWidget {
   const StaffPlaceholderScreen({super.key, required this.profile});
 
@@ -32,7 +32,7 @@ class StaffPlaceholderScreen extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                'Dashboard-ka ${info.so} wuxuu imanayaa Phase 3.',
+                'Dashboard-ka ${info.so} wuxuu imanayaa Phase 4.',
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: AppColors.muted),
               ),
